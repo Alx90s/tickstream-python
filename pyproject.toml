@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tickstream"
+version = "1.0.0"
+description = "CME futures, options and dealer-gamma data — REST and WebSocket client"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "tickstream", email = "support@tick-stream.xyz" }]
+keywords = ["futures", "market-data", "options", "gex", "cme", "tick-data"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# REST needs nothing but the standard library. Streaming needs one small dependency, kept
+# optional so a backtest-only install stays dependency-free.
+stream = ["websocket-client>=1.6"]
+
+[project.urls]
+Homepage = "https://tick-stream.xyz"
+Documentation = "https://tick-stream.xyz/docs/sdks"
+Source = "https://github.com/Alx90s/tickstream-python"
