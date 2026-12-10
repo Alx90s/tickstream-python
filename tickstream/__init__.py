@@ -32,7 +32,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 REST_BASE = "https://api.tick-stream.xyz/v1"
 WS_BASE = "wss://stream.tick-stream.xyz/v1"
@@ -40,12 +40,12 @@ WS_BASE = "wss://stream.tick-stream.xyz/v1"
 #: The `/v1/options/{request}` family, ThetaData-backed. Kept as a tuple so a typo raises
 #: here instead of arriving as an opaque upstream error.
 OPTION_REQUESTS = (
-    "eod", "greeks", "greeks_first_order", "greeks_history", "greeks_second_order",
-    "greeks_third_order", "ohlc", "oi", "quote", "trade", "trade_greeks", "trade_quote",
+    "at_time", "chain", "eod", "greeks", "greeks_history", "ohlc", "oi", "quote",
+    "root", "trade", "trade_greeks", "trade_quote",
 )
 
 #: WebSocket channels the gateway accepts.
-CHANNELS = ("ticks", "book", "l3", "options")
+CHANNELS = ("ticks", "book", "l3", "options", "option_trades", "flash")
 
 
 class TickstreamError(Exception):
@@ -295,7 +295,7 @@ class Tickstream:
             try:
                 ws = create_connection(url, timeout=self.timeout)
                 if channel != "ticks" and syms:
-                    ws.send(json.dumps({"action": "subscribe", "channel": channel, "symbols": syms}))
+                    ws.send(json.dumps({"op": "subscribe", "channel": channel, "symbols": syms}))
                 delay = 1.0
                 while True:
                     msg = ws.recv()
